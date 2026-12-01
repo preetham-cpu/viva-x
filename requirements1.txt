@@ -1,5 +1,0 @@
-os
-streamlit
-groq
-python-dotenv
-plotly

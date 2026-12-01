@@ -1,0 +1,6 @@
+os
+streamlit
+groq
+python-dotenv
+plotly
+pandas
