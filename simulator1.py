@@ -26,17 +26,25 @@ from viva_core import (
 )
 from pathlib import Path
 
+
 env_path = Path(__file__).resolve().parent / ".env"
 
 load_dotenv(dotenv_path=env_path)
 
+# Get API key from Streamlit Cloud Secrets or local .env
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 
+try:
+    GROQ_API_KEY = st.secrets["GROQ_API_KEY"]
+except Exception:
+    pass
+
 if not GROQ_API_KEY:
-    st.error(f"API key not found. Checked: {env_path}")
+    st.error("Groq API key not found. Configure Streamlit Secrets.")
     st.stop()
 
 client = Groq(api_key=GROQ_API_KEY)
+
 
 st.set_page_config(
     page_title="VIVA-X | Project Defense Intelligence",
